@@ -1,1 +1,22 @@
 
+import os
+import discord
+from discord import app_commands
+
+class DealBot(discord.Client):
+    def __init__(self):
+        intents = discord.Intents.default()
+        super().__init__(intents=intents)
+        self.tree = app_commands.CommandTree(self)
+
+    async def setup_hook(self):
+        await self.tree.sync()
+
+bot = DealBot()
+
+@bot.tree.command(name="ping", description="Check if the bot is online")
+async def ping(interaction: discord.Interaction):
+    await interaction.response.send_message("🟢 Vinted Deal Finder is online!")
+
+bot.run(os.environ["DISCORD_TOKEN"])
+
